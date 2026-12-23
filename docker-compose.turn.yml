@@ -1,0 +1,23 @@
+# Optional relay. Linux server with a public IP only (uses host networking).
+services:
+  turn:
+    image: coturn/coturn:4.6
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - --lt-cred-mech
+      - --fingerprint
+      - --no-cli
+      - --realm=droplink
+      - --user=${TURN_USER:?set TURN_USER in .env}:${TURN_PASSWORD:?set TURN_PASSWORD in .env}
+      - --external-ip=${PUBLIC_IP:?set PUBLIC_IP in .env}
+      - --listening-port=3478
+      - --min-port=49160
+      - --max-port=49200
+      # Stop the relay from being used to reach private networks.
+      - --no-multicast-peers
+      - --denied-peer-ip=10.0.0.0-10.255.255.255
+      - --denied-peer-ip=172.16.0.0-172.31.255.255
+      - --denied-peer-ip=192.168.0.0-192.168.255.255
+      - --denied-peer-ip=127.0.0.0-127.255.255.255
+      - --denied-peer-ip=169.254.0.0-169.254.255.255
