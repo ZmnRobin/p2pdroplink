@@ -1,0 +1,58 @@
+{
+  "name": "@droplink/desktop",
+  "productName": "DropLink",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Peer-to-peer file transfer",
+  "author": "Robin",
+  "main": "dist/main.js",
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "build": "vite build && node build.mjs",
+    "dev": "pnpm --filter @droplink/shared build && pnpm run build && electron .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run",
+    "package": "electron-builder"
+  },
+  "build": {
+    "appId": "com.droplink.app",
+    "executableName": "droplink",
+    "productName": "DropLink",
+    "files": [
+      "dist/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "npmRebuild": false,
+    "publish": null,
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "devDependencies": {
+    "@droplink/shared": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io-client": "^4.8.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
